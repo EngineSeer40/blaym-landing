@@ -1,0 +1,81 @@
+---
+title: Open the history database
+description: Read a notebook's history directly with SQLite.
+---
+
+Blaym keeps history in SQLite, which comes with Python. You can read it with the `sqlite3` command line tool or any SQLite client. See [Storage](/docs/reference/storage) for the files and tables.
+
+<Callout type="warn" title="Read only">
+  Always open the database read-only. Jupyter may be writing to it, and changing it by hand can corrupt your history. Table and column names may change between alpha versions.
+</Callout>
+
+## Find the data folder
+
+```bash
+jupyter --data-dir
+```
+
+Blaym's data is in the `blaym` folder inside it, for example `~/.local/share/jupyter/blaym` on Linux.
+
+## Find a notebook's id
+
+Each notebook has a record in `notebooks/`, named by its id, that holds its path:
+
+```bash
+grep -l '"path": "analysis/model.ipynb"' ~/.local/share/jupyter/blaym/notebooks/*_metadata.json
+```
+
+The file name before `_metadata.json` is the notebook's id. The tables call it `exploration_id`.
+
+## Open the database
+
+```bash
+sqlite3 -readonly ~/.local/share/jupyter/blaym/metadata.sqlite3
+```
+
+## Example queries
+
+Notebooks with history, and the branch each is on:
+
+```sql
+SELECT exploration_id, active_branch_id FROM explorations;
+```
+
+Branches of one notebook (a renamed branch has its latest name in `branch_names`):
+
+```sql
+SELECT branch_id, parent_branch_id, parent_tick, name
+FROM branches WHERE exploration_id = 'NOTEBOOK_ID';
+```
+
+How many changes of each kind a notebook has:
+
+```sql
+SELECT type, COUNT(*) FROM events
+WHERE exploration_id = 'NOTEBOOK_ID'
+GROUP BY type ORDER BY 2 DESC;
+```
+
+The last 20 changes, with their times:
+
+```sql
+SELECT tick, type, branch_id, datetime(wall_time_ms / 1000, 'unixepoch', 'localtime') AS at
+FROM events WHERE exploration_id = 'NOTEBOOK_ID'
+ORDER BY tick DESC LIMIT 20;
+```
+
+## Search the code
+
+The search index is a separate file:
+
+```bash
+sqlite3 -readonly ~/.local/share/jupyter/blaym/search.sqlite3
+```
+
+```sql
+SELECT tick, branch_id, substr(text, 1, 80)
+FROM code_fts
+WHERE exploration_id = 'NOTEBOOK_ID' AND code_fts MATCH 'residual';
+```
+
+Each event's details are in the `body` column as JSON. Their layout is not documented and may change.

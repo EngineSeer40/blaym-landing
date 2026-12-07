@@ -1,0 +1,37 @@
+---
+title: Privacy and secrets
+description: What stays local, and what Blaym hides before storing anything.
+---
+
+## Everything stays local
+
+History is stored only on your machine, in your Jupyter data folder. There are no accounts, and nothing is sent to a server. See [Storage](/docs/reference/storage).
+
+## Secrets are hidden before storing
+
+Before anything is written to disk, Blaym looks through the text it is about to keep and hides what looks like a secret. This covers code, notebook and cell metadata, and outputs. The hidden part is replaced by a note that says what kind of thing was hidden, never what it was:
+
+`[hidden: api key]`, `[hidden: token]`, `[hidden: password]`, `[hidden: secret]`, `[hidden: private key]`, `[hidden: connection string password]`
+
+Only the secret is replaced, so code still reads as code: `password = "[hidden: password]"`. Hiding is always on.
+
+## What is hidden
+
+- Well-known key and token formats: Amazon access key ids, Google API keys, GitHub, Slack and Stripe tokens, OpenAI and Anthropic style keys (`sk-...`), and `eyJ...` login tokens.
+- `Authorization: Bearer ...` and `Authorization: Basic ...` headers.
+- Private key blocks (`-----BEGIN ... PRIVATE KEY-----`).
+- Values given to a name that contains `password`, `passwd`, `pwd`, `secret`, `token`, `api_key`, `apikey`, `access_key`, `private_key` or `client_secret`, in code, JSON, YAML, `.env` and INI files, `export` and `%env` lines, and `--password=` options.
+- The password in a connection string: `postgres://user:password@host/db` keeps everything but the password.
+
+Values read from the environment (`os.environ[...]`, `getenv(...)`, `getpass`) are left alone, as are hashes, UUIDs, placeholders and names that only count or label things, such as `max_tokens=512`.
+
+## What is not hidden
+
+Hiding catches common patterns, not everything:
+
+- A secret with no common shape, such as a password written in a sentence.
+- A secret split across several cells.
+- Images, charts and other binary outputs.
+- Cell names, branch names, file paths and notebook names, which are never changed.
+
+Some harmless text is hidden by mistake, for example `"token": "bearer"`. Because the hidden text is never kept, a notebook brought back from history shows the note where the secret was.

@@ -1,0 +1,26 @@
+---
+title: History as a tree
+description: How moments, branches and switching fit together.
+---
+
+Blaym does not take snapshots when you save or commit. It records each change as it happens, so every moment of a notebook's life can be rebuilt: the code, the outputs and the charts, as they were.
+
+## Moments
+
+Each recorded change is a moment. Typing is grouped into small steps, so a moment is a short burst of editing, a run with its outputs, a cell added or moved, or a kernel restart. Selecting a moment shows the notebook exactly as it was then.
+
+Looking back is safe. The history view is read-only: moving through it never touches the notebook you have open.
+
+## Branches
+
+History is a tree, not a line. When you continue from an earlier moment, Blaym starts a branch there. The branch begins at that branch point and runs until now, or until another branch starts from it. The work you had before is not overwritten: it stays on its own branch, and its latest state is kept.
+
+Branches live in the same notebook file, the way git branches share one folder. Switching a branch replaces the notebook's contents in place.
+
+## Why a fresh kernel
+
+Variables in memory were made by the code of the branch you leave. Keeping them after a switch would mix two versions of your work. So every switch starts a fresh kernel, and Blaym marks it in the history. You run the cells you need again.
+
+## What makes this different from git
+
+Git keeps the milestones you choose to commit. Blaym keeps everything in between: the attempt that worked once and was overwritten, the chart from three runs ago, the error you fixed. The two work side by side.

@@ -1,0 +1,75 @@
+---
+title: A tour of Blaym
+description: The demo notebook that ships with Blaym, and what its recorded history shows.
+---
+
+Blaym comes with a demo: a short sentiment analysis whose history was recorded while it was written. This page walks through that history to show what Blaym records and how you move through it.
+
+## Opening the demo
+
+In JupyterLab, the **Help** menu has **Open the Blaym demo**. It is also in the command palette, under *Blaym*. The demo is copied into a `blaym-demo` folder beside your other files, with the notebook, its data and its recorded history, and the notebook opens.
+
+![The Help menu with Open the Blaym demo](./01-help-menu.png)
+
+## Recording
+
+Recording is switched on for each notebook with **Blaym** in the notebook toolbar. While it is on, every edit, run and output is kept, whether the notebook is saved or not. **History** opens the recorded history.
+
+![The Blaym switch, on, in the notebook toolbar](./02-recording-on.png)
+
+## The history as a tree
+
+The **Tree** tab shows the whole history. This one has three branches: `main`, the original attempt, and `recovery` and `regression`, which grew from earlier moments. The caption shows the branch the notebook is on now.
+
+![The history tree with three branches](./03-tree.png)
+
+## Any moment, as it was
+
+Selecting a point shows the notebook as it was at that moment, with its outputs and charts. Here it is early on `main`, when the chart looked right. This view is read-only: the open notebook is not touched.
+
+![A past moment with the sunburst chart as it first looked](./04-past-moment.png)
+
+## What changed
+
+The **Changes** tab lists every edit and run. A little later the `FEATURE CONFIG` cell was edited, and the change shows line by line: `NGRAM_RANGE`, `SUNBURST_FEATURES` and `SVD_FEATURES` all moved to much narrower values.
+
+![The Changes tab showing the edit to the FEATURE CONFIG cell](./05-config-edit.png)
+
+## When it broke
+
+After the edit the cells were run again, and the chart collapsed to a single category. That version is no longer in the notebook, but it is still in the history.
+
+![The same chart after the edit, collapsed to one category](./06-degraded.png)
+
+## Recovering on a branch
+
+`recovery` starts at the moment just before the edit. Branching from there switched the notebook back to that version in place and started a fresh kernel. Its changes list shows the branch point, the kernel restart and the re-runs that brought the charts back. `main` was kept as it was.
+
+![The recovery branch's changes: the branch point, the restart and the re-runs](./07-recovery.png)
+
+## Trying something new
+
+`regression` continues from `recovery` and replaces the density contour with a linear fit. Its first run failed, because the fresh kernel had not run the imports yet. The error is kept in the history like any other output.
+
+![The failed first run on the regression branch](./08-regression-error.png)
+
+The next full run worked.
+
+![The linear fit on the regression branch](./09-regression-fit.png)
+
+## Returning
+
+Any branch can be brought back with **switch to this branch**. If the notebook has unsaved changes, Blaym asks first: **Save and switch** or **Cancel**. Variables in memory are never restored: each switch starts a fresh kernel.
+
+![The unsaved changes question before a switch](./10-save-and-switch.png)
+
+## Coming in 0.1.0
+
+AI prompt and code capture: the Jupyter AI conversation recorded alongside the changes it produced, so you can see which prompt led to which code and results.
+
+## Next
+
+- [Install Blaym](/docs/how-to/install)
+- [Enable recording for a notebook](/docs/how-to/enable-recording)
+- [Branch and return](/docs/how-to/branch-and-return)
+- [Where Blaym stores data](/docs/reference/storage)

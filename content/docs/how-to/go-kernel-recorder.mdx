@@ -1,0 +1,53 @@
+---
+title: Use the Go kernel recorder
+description: An optional, experimental recorder that sits in front of your kernels on Linux.
+---
+
+<Callout type="warn" title="Experimental">
+  The Go kernel recorder is optional and experimental, and works on Linux x86_64 only.
+</Callout>
+
+Blaym records runs from what Jupyter and the browser report. The Go kernel recorder adds a second source: a small program that sits between Jupyter and the kernel you choose, and sees every message the kernel sends and receives.
+
+## What it adds
+
+- Every run is linked to its exact cell.
+- An unexpected kernel exit is recorded as a restart mark.
+
+Normal recording is complete without it.
+
+## Install
+
+```bash tab="uv"
+uv pip install "blaym-jupyter[go-kernel]"
+```
+
+```bash tab="pip"
+pip install "blaym-jupyter[go-kernel]"
+```
+
+Restart Jupyter. Keep picking your kernels as usual: you do not choose a separate kernel, and nothing about the recorder is saved in your notebooks. A notebook shared with someone who does not have it opens and runs as usual.
+
+On other systems the extra installs nothing, and Blaym records as normal.
+
+## Check that it is on
+
+The version label next to **Blaym** in the notebook toolbar ends in **Go** when the recorder is active. Its tooltip, and the Extension Manager entry, say "Go kernel: on", "not installed" or "Linux only; the default recorder is used".
+
+## Limitations
+
+- Linux x86_64 only. Windows, macOS and ARM are not supported yet.
+- It steps aside, and your kernel starts normally, when the Blaym server extension is not loaded, when the kernel connection uses transport encryption, or when the kernel's spec names its own kernel provisioner (some remote-kernel setups).
+- It adds one process per kernel. Kernels of notebooks that are not recording are wrapped too, and their traffic is dropped.
+- After a forced restart, processes started by the kernel may keep running.
+- Until Blaym reads it, the recorder keeps the kernel's traffic in a private file in your Blaym data folder. Secrets are hidden when Blaym reads it, and the file is deleted after the kernel shuts down.
+- It sees kernel messages only. Edits always come from the editor.
+- VS Code is not covered: it starts kernels without going through Jupyter Server.
+
+## Remove
+
+```bash
+pip uninstall blaym-kernel
+```
+
+Restart Jupyter. Kernels then start unwrapped.

@@ -1,0 +1,23 @@
+---
+title: Moved, renamed and copied notebooks
+description: How a notebook keeps its history, and how to link it by hand when Blaym cannot tell.
+---
+
+Blaym links each notebook to its own history. Nothing is written into the notebook file to do this.
+
+## What keeps its history
+
+- **Renamed or moved in JupyterLab:** the notebook keeps its history.
+- **Opened from another start folder:** the same file keeps its history.
+- **Moved outside Jupyter**, for example in a file manager: when the old file is gone and the notebook still holds nearly all the cells of its history, the history continues. The status shows "This notebook looks like it was moved. Its history continues."
+- **Copied:** a copy starts its own history. It never takes over the original's.
+
+## Bind history
+
+When Blaym cannot tell which history a notebook belongs to, link it yourself. In the history view, click **Bind history**. The list shows the histories that share cells with this notebook, with their name, when they were last active and how many changes they hold.
+
+- **Bind** links this notebook to that history. The history continues from the file as it is now. The notebook's previous history is kept, but no longer linked.
+- **Duplicate** appears instead of Bind when another file already holds that history. It gives this notebook its own copy of the history.
+- **Start fresh** gives the notebook a new, empty history. Its current history is kept, but no longer linked. Recording stays off until you switch it on.
+
+Each choice asks you to confirm. Only the tab that records the notebook can change its history.

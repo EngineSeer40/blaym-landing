@@ -1,0 +1,32 @@
+---
+title: Configuration
+description: Settings that change how Blaym records and shows history.
+---
+
+## JupyterLab settings
+
+In **Settings → Settings Editor → Blaym for Jupyter**. They apply when a notebook is next opened.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| Record notebooks automatically | off | A notebook Blaym has no history for starts recording when it opens. A notebook you switched off stays off. |
+| Typing pause (ms) | 800 | A typing step ends after this much quiet. Minimum 100. |
+| Longest typing step (ms) | 5000 | A typing step also ends after this much continuous typing. Minimum 500. |
+| Heartbeat (ms) | 15000 | How often the page tells the server it is still recording. Minimum 1000. |
+| History view placement | panel | Where **History** opens: `panel`, inside JupyterLab, or `window`, a separate browser window. |
+
+Any version of a cell that was run is always kept, whatever the typing settings.
+
+## Data folder
+
+Blaym keeps its data in `<jupyter data dir>/blaym`. To use another folder, set it in a Jupyter server config file, for example `~/.jupyter/jupyter_server_config.py`:
+
+```python title="jupyter_server_config.py"
+c.BlaymConfig.root = "/path/to/blaym-data"
+```
+
+Restart Jupyter after changing it. Existing history is not moved: copy the folder yourself while Jupyter is stopped.
+
+## Not configurable
+
+Secret hiding is always on, and its patterns cannot be changed. See [Privacy and secrets](/docs/explanation/privacy).

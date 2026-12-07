@@ -1,0 +1,29 @@
+---
+title: Known limitations
+description: What Blaym does not do, and the known issues in this alpha.
+---
+
+## By design
+
+- **Variables in memory are never restored.** Going back gives you the notebook and a fresh kernel. Run the cells you need again.
+- **Effects outside the notebook are not undone**, such as files written or database changes.
+- **Files written by your code** are not recorded, only the notebook and its outputs.
+- **Kernel crashes look like restarts** in Jupyter. Both are shown as a kernel restart.
+- **Secret hiding catches common patterns, not everything.** See [Privacy and secrets](/docs/explanation/privacy).
+
+## Not supported yet
+
+- Jupyter's collaboration mode: Blaym detects it and shows "off (collaboration mode)".
+- Classic Notebook 6, JupyterHub and remote kernels.
+- One history shared between several people.
+- The Jupyter AI conversation. AI prompt and code capture is scheduled for 0.1.0.
+
+## Known issues in this alpha
+
+- If a notebook's file is moved outside Jupyter while its tab is open, the moved notebook may show "recording in another tab" until the page is reloaded.
+- Right after a change made outside Jupyter, the history briefly shows the page's older version.
+- Plotly outputs are stored without the PNG copy JupyterLab adds in the page. History still draws the chart.
+
+## Jupyter AI
+
+If you use Jupyter AI, its tool server on `localhost:3001` has no sign-in, so any program on your machine can use it to change notebooks.

@@ -1,42 +1,22 @@
-"use client";
-
+import Link from "next/link";
 import { Icon } from "@iconify/react";
-import Image from "next/image";
+
+const repo = "https://github.com/EngineSeer40/blaym-notebook/tree/master/jupyter";
 
 export function Footer() {
   return (
-    <footer className="py-10">
-      <div className="container flex items-center justify-between gap-x-10 gap-y-5 flex-wrap">
-        <div className="flex items-center gap-2">
-          <Image
-            src="/images/blaym_logo_dark.svg"
-            alt="Blaym Logo"
-            width={32}
-            height={32}
-            className="size-8"
-          />
-          <span className="font-heading text-xl font-extrabold">Blaym</span>
+    <footer className="border-t py-12">
+      <div className="container flex flex-col justify-between gap-8 sm:flex-row">
+        <div className="max-w-xs">
+          <Link href="/" className="font-heading text-lg font-bold">Blaym</Link>
+          <p className="mt-2 text-sm text-muted-foreground">Version history and lineage for agentic notebooks. Open source, local first.</p>
         </div>
-        <p className="text-muted-foreground text-sm w-full text-center order-last md:w-auto md:order-none md:ml-auto">
-          © 2024 Blaym. All rights reserved.
-        </p>
-        <div className="flex items-center gap-2">
-          <a href="https://www.facebook.com/blaym">
-            <Icon icon="mdi:facebook" className="size-5" />
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+          <Link href="/docs" className="text-muted-foreground hover:text-foreground">Docs</Link>
+          <a href={repo} className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground">
+            <Icon icon="mdi:github" className="size-4" />Source
           </a>
-          <a href="https://twitter.com/blaym">
-            <Icon icon="mdi:twitter" className="size-5" />
-          </a>
-          <a href="https://www.instagram.com/blaym">
-            <Icon icon="mdi:instagram" className="size-5" />
-          </a>
-          <a href="https://www.linkedin.com/company/blaym">
-            <Icon icon="mdi:linkedin" className="size-5" />
-          </a>
-          <a href="https://www.youtube.com/channel/blaym">
-            <Icon icon="mdi:youtube" className="size-5" />
-          </a>
-        </div>
+        </nav>
       </div>
     </footer>
   );
