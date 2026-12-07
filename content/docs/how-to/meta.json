@@ -1,0 +1,13 @@
+{
+  "title": "How-to guides",
+  "pages": [
+    "install",
+    "enable-recording",
+    "branch-and-return",
+    "search-history",
+    "moved-and-copied-notebooks",
+    "open-the-demo",
+    "go-kernel-recorder",
+    "inspect-the-database"
+  ]
+}

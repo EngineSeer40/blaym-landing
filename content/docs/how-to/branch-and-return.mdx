@@ -1,0 +1,29 @@
+---
+title: Branch and return
+description: Continue from an earlier moment and get back to where you were.
+---
+
+A branch lets you continue from any earlier moment without losing what you have now. The latest state of every branch is kept.
+
+## Branch from a moment
+
+1. Click **History** in the notebook toolbar.
+2. Select the moment to continue from, in the **Tree** or **Changes** tab.
+3. Click **branch from here**, give the branch a name if you like, and press Enter.
+
+Blaym creates the branch and switches the open notebook to that moment in place. **branch from here** also works at the latest moment, to start a second line of work from now.
+
+## Go back to another branch
+
+1. In the history view, choose the branch from the branch list in the toolbar. The view shows that branch without touching your notebook.
+2. Click **switch to this branch**.
+
+If the notebook has unsaved changes, Blaym asks first: **Save and switch** saves them on the current branch, then switches. **Cancel** leaves everything as it is.
+
+To rename a branch, click the pencil button next to the branch list.
+
+## What happens to the kernel
+
+Every switch starts a fresh kernel. Variables in memory belong to the code you left, so Blaym never restores them. Run the cells you need again. The restart appears in the history as a mark.
+
+Switching also clears the notebook's undo history, so Undo cannot reach back across a switch.

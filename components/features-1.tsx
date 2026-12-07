@@ -1,67 +1,48 @@
-"use client";
-
-import Image from "next/image";
-import { Badge } from "@/components/ui/badge";
 import { Icon } from "@iconify/react";
-// import { Button } from "@/components/ui/button";
-import screen from "@/public/images/screen.png";
+
+const pillars = [
+  {
+    id: "01",
+    icon: "lucide:git-branch",
+    title: "Explore without losing focus",
+    sub: "Branch into a sub thread to explore an idea. Return back at any point to continue where you left off.",
+  },
+  {
+    id: "02",
+    icon: "lucide:chart-line",
+    title: "Run output is preserved over time",
+    sub: "Check back on what the code produced 6 minutes ago or 6 months ago.",
+  },
+  {
+    id: "03",
+    icon: "lucide:users",
+    title: "Code evolution from agents and humans",
+    sub: "Every cell edit is captured and shown as a diff. Prompt and AI code capture with Jupyter AI is coming in v0.1.0.",
+  },
+];
 
 export function Features1() {
   return (
-    <section className="relative py-20">
-      <div className="container flex flex-col items-center gap-10 md:flex-row">
-        <div className="flex flex-1 items-center justify-center">
-          <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 rounded-md blur-xl scale-105 -z-10"></div>
-            <div className="absolute inset-0 bg-gradient-to-b from-primary/7 via-transparent to-primary/7 rounded-md blur-md -z-10"></div>
-            <div className="absolute inset-0 bg-gradient-radial from-primary/6 via-primary/2 to-transparent rounded-md blur-2xl scale-110 -z-10"></div>
-            <Image 
-              src={screen} 
-              alt="Blaym Platform Screen" 
-              className="rounded-md relative z-10 border border-white/50" 
-            />
-          </div>
-        </div>
-        <div className="flex flex-col flex-1 items-start gap-6">
-          <div className="flex flex-col gap-3 items-start">
-            <Badge className="gap-1.5 bg-primary/10 text-primary">Features</Badge>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl max-w-2xl text-balance">
-              Unlock Your Coding Potential
-            </h2>
-          </div>
-          <p className="text-muted-foreground text-base max-w-xl">
-            Blaym empowers developers to stream their coding, showcase projects, and replay
-            sessions, fostering a transparent and engaging coding experience.
+    <section id="how-it-works" className="border-t py-20 sm:py-24">
+      <div className="container">
+        <div className="mb-12 max-w-3xl">
+          <p className="font-mono text-xs text-primary">## what it does</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold text-balance sm:text-4xl">Data science and ML are iterative. Blaym keeps the record.</h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            Built for data scientists, ML and data engineers, and analysts who work in Jupyter.
           </p>
-          <div className="flex flex-col gap-4 mt-2">
-            <div className="flex items-start gap-2">
-              <div className="shrink-0 pt-1">
-                <Icon icon="lucide:circle-check" className="size-4 text-primary" />
+        </div>
+        <div className="grid gap-5 lg:grid-cols-3">
+          {pillars.map((p) => (
+            <article key={p.id} className="flex flex-col rounded-xl border bg-card p-6">
+              <div className="flex items-center justify-between">
+                <Icon icon={p.icon} className="size-5 text-primary" />
+                <span className="font-mono text-xs text-muted-foreground">In [{p.id}]:</span>
               </div>
-              <p className="text-base text-foreground">
-                Record your coding process either in a solo or live session, 
-                rewind to checkpoints, branch, replay and bounce out to Gist.
-              </p>
-            </div>
-            <div className="flex items-start gap-2">
-              <div className="shrink-0 pt-1">
-                <Icon icon="lucide:circle-check" className="size-4 text-primary" />
-              </div>
-              <p className="text-base text-foreground">
-                Showcase your projects with interactive replays, making your code accessible and
-                engaging for collaborators and team mates.
-              </p>
-            </div>
-            <div className="flex items-start gap-2">
-              <div className="shrink-0 pt-1">
-                <Icon icon="lucide:circle-check" className="size-4 text-primary" />
-              </div>
-              <p className="text-base text-foreground">
-                Build a dynamic portfolio of your coding sessions, share to the community 
-                or just have a backup for when things go sideways.
-              </p>
-            </div>
-          </div>
+              <h3 className="mt-5 font-heading text-xl font-semibold">{p.title}</h3>
+              <p className="mt-2 font-medium leading-relaxed text-foreground/90">{p.sub}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

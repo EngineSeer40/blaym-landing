@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+
+@source "../node_modules/fumadocs-ui/dist/**/*.js";
+
 @plugin "tailwindcss-animate";
 
 @theme inline {
@@ -26,6 +31,7 @@
   --color-purple-foreground: var(--purple-foreground);
   --font-heading: var(--font-heading);
   --font-body: var(--font-body);
+  --font-mono: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -85,28 +91,49 @@
 }
 
 :root {
-  --card: hsl(0 0% 10%);
+  --card: hsl(200 11% 14%);
   --ring: hsl(172 100% 50%);
-  --input: hsl(0 0% 14.9%);
-  --muted: hsl(0 0% 14.9%);
-  --accent: hsl(0 0% 33%);
-  --border: hsl(0 0% 17%);
-  --popover: hsl(0 0% 17%);
+  --input: hsl(200 9% 27%);
+  --muted: hsl(200 10% 18%);
+  --accent: hsl(200 9% 27%);
+  --border: hsl(200 9% 27%);
+  --popover: hsl(200 11% 14%);
   --primary: hsl(172 100% 50%);
-  --secondary: hsl(0 0% 14%);
-  --background: hsl(0 0% 5%);
-  --foreground: hsl(0 0% 98%);
+  --secondary: hsl(200 10% 18%);
+  --background: hsl(200 11% 9%);
+  --foreground: hsl(190 15% 97%);
   --destructive: hsl(345 87% 53%);
-  --card-foreground: hsl(0 0% 98%);
-  --muted-foreground: hsl(0 0% 63.9%);
-  --accent-foreground: hsl(0 0% 98%);
-  --popover-foreground: hsl(0 0% 98%);
+  --card-foreground: hsl(190 15% 97%);
+  --muted-foreground: hsl(199 9% 74%);
+  --accent-foreground: hsl(190 15% 97%);
+  --popover-foreground: hsl(190 15% 97%);
   --primary-foreground: hsl(0 0% 0%);
-  --secondary-foreground: hsl(0 0% 98%);
+  --secondary-foreground: hsl(190 15% 97%);
   --destructive-foreground: hsl(0 0% 98%);
   --purple: #b86afa;
   --purple-foreground: hsl(0 0% 0%);
   --radius: 0.6rem;
+}
+
+/* Map the docs theme onto the site palette */
+:root,
+.dark {
+  --color-fd-background: var(--background);
+  --color-fd-foreground: var(--foreground);
+  --color-fd-card: var(--card);
+  --color-fd-card-foreground: var(--card-foreground);
+  --color-fd-popover: var(--popover);
+  --color-fd-popover-foreground: var(--popover-foreground);
+  --color-fd-muted: var(--muted);
+  --color-fd-muted-foreground: var(--muted-foreground);
+  --color-fd-secondary: var(--secondary);
+  --color-fd-secondary-foreground: var(--secondary-foreground);
+  --color-fd-border: var(--border);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+  --color-fd-accent: var(--secondary);
+  --color-fd-accent-foreground: var(--foreground);
+  --color-fd-ring: var(--ring);
 }
 
 @layer base {

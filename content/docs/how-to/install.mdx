@@ -1,0 +1,54 @@
+---
+title: Install Blaym
+description: Add Blaym to the Python environment where your Jupyter runs.
+---
+
+Blaym needs Python 3.11 or newer and JupyterLab 4 or Notebook 7. Install it into the same environment as Jupyter:
+
+```bash tab="uv"
+uv pip install blaym-jupyter
+```
+
+```bash tab="pip"
+pip install blaym-jupyter
+```
+
+Then start Jupyter as usual (`jupyter lab` or `jupyter notebook`). A **Blaym** switch appears in each notebook's toolbar.
+
+Blaym is in alpha, and only alpha versions are published so far. Both commands above pick up the latest one. To install a particular version, name it:
+
+```bash
+uv pip install "blaym-jupyter==0.1.0a3"
+```
+
+## Check the installed version
+
+The version shows next to **Blaym** in the notebook toolbar, at the top of the history view, and in JupyterLab's Extension Manager.
+
+## Upgrade
+
+```bash tab="uv"
+uv pip install --upgrade blaym-jupyter
+```
+
+```bash tab="pip"
+pip install --upgrade blaym-jupyter
+```
+
+Restart Jupyter afterwards and reload the browser page.
+
+## Uninstall
+
+```bash tab="uv"
+uv pip uninstall blaym-jupyter
+```
+
+```bash tab="pip"
+pip uninstall blaym-jupyter
+```
+
+Uninstalling leaves your recorded history in place. See [Storage](/docs/reference/storage) for where it is and how to remove it.
+
+## Optional: the Go kernel recorder
+
+On Linux x86_64 you can add an experimental recorder that sits in front of your kernels. See [Use the Go kernel recorder](/docs/how-to/go-kernel-recorder).

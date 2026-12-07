@@ -1,0 +1,48 @@
+---
+title: Storage
+description: Where Blaym keeps history on disk, and what each file holds.
+---
+
+Everything Blaym records stays on your machine, in one data folder. Nothing is written into your notebook files.
+
+## Location
+
+`<jupyter data dir>/blaym`. `jupyter --data-dir` prints the Jupyter data folder. On Linux it is usually `~/.local/share/jupyter`, so Blaym's data is in `~/.local/share/jupyter/blaym`. To use another folder, see [Configuration](/docs/reference/configuration).
+
+## Files
+
+| Path | Contents |
+| --- | --- |
+| `metadata.sqlite3` | The history: every recorded change, the branches, and which branch each notebook is on. |
+| `search.sqlite3` | The search index, derived from the history. |
+| `explorations/<id>/blobs/` | Large outputs and charts, compressed, one file per item. |
+| `notebooks/<id>_metadata.json` | One record per notebook: its path, earlier paths, and whether recording is on. |
+| `spool/` | Only with the [Go kernel recorder](/docs/how-to/go-kernel-recorder): kernel traffic waiting to be read. |
+
+`<id>` is the notebook's id. The tables call it `exploration_id`.
+
+## Tables
+
+In `metadata.sqlite3`:
+
+| Table | One row per |
+| --- | --- |
+| `explorations` | Notebook history, with its active branch. |
+| `branches` | Branch: its parent branch and the moment it starts from. |
+| `branch_names` | Branch rename. The latest row for a branch is its name. |
+| `events` | Recorded change: its position (`tick`), `branch_id`, time (`wall_time_ms`), `type`, and details as JSON in `body`. |
+| `blobs` | Stored large output: stored and original size, and whether it was truncated. |
+
+In `search.sqlite3`, `code_fts` indexes code and `text_fts` indexes text outputs. Both are SQLite full-text tables.
+
+Table and column names may change between alpha versions. [Open the history database](/docs/how-to/inspect-the-database) has example queries.
+
+## Size
+
+In testing, one generated month of work on one notebook took about 60 to 100 MB. Very large outputs keep a preview and a "truncated" mark.
+
+## Back up and delete
+
+- **Back up:** stop Jupyter and copy the `blaym` folder.
+- **Delete all history:** stop Jupyter and delete the `blaym` folder.
+- **Stop recording one notebook:** switch it off. Its history is kept until you delete the folder.

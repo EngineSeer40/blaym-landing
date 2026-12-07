@@ -1,0 +1,35 @@
+---
+title: Enable recording for a notebook
+description: Switch recording on or off for each notebook.
+---
+
+Recording is set per notebook. Open the notebook and click the **Blaym** switch in its toolbar. The switch turns on and Blaym starts recording.
+
+The setting is kept: a notebook you switched on is recorded again when you reopen it, and a notebook you switched off stays off.
+
+## Record every new notebook
+
+In **Settings → Settings Editor → Blaym for Jupyter**, turn on **Record notebooks automatically**. Notebooks Blaym has no history for then start recording as soon as they open. A notebook you switched off stays off. The setting is off when Blaym is installed.
+
+## What is recorded
+
+- Every change to the cells: added, removed, moved and edited, saved or not. Typing is grouped into small steps; see [Configuration](/docs/reference/configuration).
+- Every run and its outputs: text, errors, tables and charts.
+- Kernel restarts, as a mark in the history.
+- Changes made to the notebook file from outside Jupyter, for example by another editor or an AI tool, recorded as such.
+
+Likely secrets are hidden before anything is stored. See [Privacy and secrets](/docs/explanation/privacy).
+
+## Status messages
+
+The switch's tooltip, and the text beside it, say what Blaym is doing:
+
+| Shown | Meaning |
+| --- | --- |
+| recording | Recording this notebook. |
+| off | Recording is off for this notebook. |
+| recording in another tab | Another browser tab records this notebook. This tab records nothing and takes over when that tab closes. |
+| off (collaboration mode) | Jupyter's collaboration mode is on. Blaym does not support it yet. |
+| paused or problem | Recording stopped for a reason given in the tooltip. Nothing is lost silently: the gap is marked in the history. |
+
+Only one tab records a notebook at a time, so two tabs never write the same history.

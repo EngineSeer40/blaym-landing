@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "index",
+    "---Tutorials---",
+    "tutorials",
+    "---How-to guides---",
+    "how-to",
+    "---Reference---",
+    "reference",
+    "---Explanation---",
+    "explanation"
+  ]
+}
