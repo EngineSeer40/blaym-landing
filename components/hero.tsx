@@ -40,6 +40,7 @@ export function Hero() {
           <div className="flex flex-wrap gap-5 text-sm">
             <Link href="/docs" className="flex items-center gap-1.5 text-foreground hover:text-primary"><Icon icon="lucide:book-open" className="size-4" />Documentation</Link>
             <a href={repo} className="flex items-center gap-1.5 text-foreground hover:text-primary"><Icon icon="mdi:github" className="size-4" />Github</a>
+            <a href="https://www.linkedin.com/in/gary-pate/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-foreground hover:text-primary"><Icon icon="mdi:linkedin" className="size-4" />LinkedIn</a>
           </div>
         </div>
         <NotebookMock />

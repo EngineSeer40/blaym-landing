@@ -17,6 +17,9 @@ export function Footer() {
           <a href={repo} className="flex items-center gap-1.5 text-muted-foreground hover:text-primary">
             <Icon icon="mdi:github" className="size-4" />Source
           </a>
+          <a href="https://www.linkedin.com/in/gary-pate/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-muted-foreground hover:text-primary">
+            <Icon icon="mdi:linkedin" className="size-4" />LinkedIn
+          </a>
         </nav>
       </div>
     </footer>

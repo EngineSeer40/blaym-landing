@@ -26,7 +26,7 @@ export function Features1() {
     <section id="how-it-works" className="border-t border-dashed py-20 sm:py-24">
       <div className="container">
         <div className="mx-auto mb-12 text-center">
-          <h2 className="font-heading text-2xl font-bold sm:whitespace-nowrap sm:text-3xl">What is it</h2>
+          <h2 className="font-heading text-2xl font-bold sm:whitespace-nowrap sm:text-3xl">What does it do?</h2>
         </div>
         <div className="grid gap-5 lg:grid-cols-3">
           {pillars.map((p) => (

@@ -26,7 +26,10 @@ export function Header() {
             <Link key={l.href} href={l.href} className="hover:text-primary">{l.label}</Link>
           ))}
         </nav>
-        <a href={repo} aria-label="Blaym on GitHub" className="text-primary hover:text-primary"><Icon icon="mdi:github" className="size-6" /></a>
+        <div className="flex items-center gap-4">
+          <a href={repo} aria-label="Blaym on GitHub" className="text-primary hover:text-foreground"><Icon icon="mdi:github" className="size-6" /></a>
+          <a href="https://www.linkedin.com/in/gary-pate/" target="_blank" rel="noopener noreferrer" aria-label="Gary Pate on LinkedIn" className="text-primary hover:text-foreground"><Icon icon="mdi:linkedin" className="size-6" /></a>
+        </div>
       </div>
     </header>
   );
