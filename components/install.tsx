@@ -26,7 +26,7 @@ export function Install({ extra, label, note }: { extra?: string; label?: ReactN
               key={key}
               type="button"
               onClick={() => setTool(key)}
-              className={`px-4 py-2 ${tool === key ? "border-b-2 border-primary text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              className={`px-4 py-2 ${tool === key ? "border-b-2 border-primary text-foreground" : "text-muted-foreground hover:text-primary"}`}
             >
               {key}
             </button>
@@ -34,7 +34,7 @@ export function Install({ extra, label, note }: { extra?: string; label?: ReactN
         </div>
         <div className="flex items-center justify-between gap-3 px-4 py-3 font-mono text-sm">
           <code><span className="select-none text-muted-foreground">$ </span>{commands[tool]}</code>
-          <button type="button" onClick={copy} aria-label="Copy install command" className="text-muted-foreground hover:text-foreground">
+          <button type="button" onClick={copy} aria-label="Copy install command" className="text-muted-foreground hover:text-primary">
             <Icon icon={copied ? "lucide:check" : "lucide:copy"} className="size-4" />
           </button>
         </div>

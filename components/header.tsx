@@ -23,10 +23,10 @@ export function Header() {
         </Link>
         <nav className="hidden items-center gap-6 text-sm text-muted-foreground md:flex" aria-label="Main navigation">
           {navLinks.map((l) => (
-            <Link key={l.href} href={l.href} className="hover:text-foreground">{l.label}</Link>
+            <Link key={l.href} href={l.href} className="hover:text-primary">{l.label}</Link>
           ))}
         </nav>
-        <a href={repo} aria-label="Blaym on GitHub" className="text-primary hover:text-primary/80"><Icon icon="mdi:github" className="size-6" /></a>
+        <a href={repo} aria-label="Blaym on GitHub" className="text-primary hover:text-primary"><Icon icon="mdi:github" className="size-6" /></a>
       </div>
     </header>
   );

@@ -9,9 +9,8 @@ export function Comparison() {
   return (
     <section id="compare" className="border-t py-20 sm:py-24">
       <div className="container">
-        <p className="font-mono text-xs text-primary">## compared</p>
-        <h2 className="mt-3 max-w-3xl font-heading text-3xl font-bold text-balance sm:text-4xl">How is it different to other tools</h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">Blaym operates independently as the realtime lineage layer alongside your notebook environment</p>
+        <h2 className="mx-auto mt-3 max-w-3xl text-center font-heading text-2xl font-bold text-balance sm:text-3xl">How is it different to other tools</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">Blaym operates independently as the realtime lineage layer alongside your notebook environment</p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
           {others.map((o) => (
             <div key={o.name} className="rounded-xl border bg-card p-6">

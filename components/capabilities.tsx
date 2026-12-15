@@ -11,10 +11,9 @@ const features = [
 
 export function Capabilities() {
   return (
-    <section id="features" className="border-t py-20 sm:py-24">
+    <section id="features" className="border-t border-dashed py-20 sm:py-24">
       <div className="container">
-        <p className="font-mono text-xs text-primary">## features</p>
-        <h2 className="mt-3 max-w-3xl font-heading text-3xl font-bold text-balance sm:text-4xl">Review, search and branch your notebook’s history</h2>
+        <h2 className="mx-auto mt-3 max-w-3xl text-center font-heading text-2xl font-bold text-balance sm:text-3xl">Features</h2>
         <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
             <div key={f.title}>
