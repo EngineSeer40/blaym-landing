@@ -2,12 +2,13 @@
   "title": "How-to guides",
   "pages": [
     "install",
-    "enable-recording",
+    "get-started",
+    "look-back",
     "branch-and-return",
     "search-history",
+    "prompts-and-ai",
     "moved-and-copied-notebooks",
-    "open-the-demo",
     "go-kernel-recorder",
-    "inspect-the-database"
+    "sqlite-backend-store"
   ]
 }

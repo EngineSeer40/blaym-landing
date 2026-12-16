@@ -3,8 +3,8 @@ title: Use the Go kernel recorder
 description: An optional, experimental recorder that sits in front of your kernels on Linux.
 ---
 
-<Callout type="warn" title="Experimental">
-  The Go kernel recorder is optional and experimental, and works on Linux x86_64 only.
+<Callout type="warn" title="Experimental, Linux x86_64 only">
+  The Go kernel recorder is included as an experimental feature, for features planned for later. Today it adds little to normal recording. Use it at your own caution. It works on Linux x86_64 only.
 </Callout>
 
 Blaym records runs from what Jupyter and the browser report. The Go kernel recorder adds a second source: a small program that sits between Jupyter and the kernel you choose, and sees every message the kernel sends and receives.
@@ -29,10 +29,6 @@ pip install "blaym-jupyter[go-kernel]"
 Restart Jupyter. Keep picking your kernels as usual: you do not choose a separate kernel, and nothing about the recorder is saved in your notebooks. A notebook shared with someone who does not have it opens and runs as usual.
 
 On other systems the extra installs nothing, and Blaym records as normal.
-
-## Check that it is on
-
-The version label next to **Blaym** in the notebook toolbar ends in **Go** when the recorder is active. Its tooltip, and the Extension Manager entry, say "Go kernel: on", "not installed" or "Linux only; the default recorder is used".
 
 ## Limitations
 

@@ -1,0 +1,36 @@
+---
+title: Get started
+description: Install Blaym, switch recording on and open the history of a notebook.
+---
+
+## Install
+
+Install `blaym-jupyter` into the Python environment where Jupyter runs, then start Jupyter as usual.
+
+```bash tab="uv"
+uv pip install blaym-jupyter
+```
+
+```bash tab="pip"
+pip install blaym-jupyter
+```
+
+See [Install Blaym](/docs/how-to/install) for versions, upgrading and uninstalling.
+
+## Switch recording on
+
+Every notebook has a **Blaym** switch in its toolbar. It starts off.
+
+Click it, and Blaym records every edit, run and output from then on.
+
+![The Blaym switch in the notebook toolbar, recording on](./start-recording-on.png)
+
+To record every new notebook without clicking, turn on **Record notebooks automatically** in **Settings → Settings Editor → Blaym for Jupyter**.
+
+## Open History
+
+Click **History** in the notebook toolbar. By default it opens as a panel beside the notebook.
+
+![JupyterLab with a notebook and History open as a panel beside it](./start-history-panel.png)
+
+To open it in a separate browser window instead, set **History view placement** to `window` in the same settings. See [Configuration](/docs/reference/configuration).

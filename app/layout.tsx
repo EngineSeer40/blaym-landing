@@ -8,7 +8,7 @@ const inter = Inter({ variable: "--font-body", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-code", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Blaym — Version history and lineage for agentic notebooks",
+  title: "Blaym — Lineage and Prompt management for Agentic Notebooks",
   description: "Blaym is an open-source Jupyter extension that records every notebook change, run output and AI conversation locally, so you can look back at any moment and branch from it.",
 };
 

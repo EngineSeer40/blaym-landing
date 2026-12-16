@@ -1,6 +1,6 @@
 ---
 title: Known limitations
-description: What Blaym does not do, and the known issues in this alpha.
+description: What Blaym does not do, and the known issues.
 ---
 
 ## By design
@@ -16,9 +16,9 @@ description: What Blaym does not do, and the known issues in this alpha.
 - Jupyter's collaboration mode: Blaym detects it and shows "off (collaboration mode)".
 - Classic Notebook 6, JupyterHub and remote kernels.
 - One history shared between several people.
-- The Jupyter AI conversation. AI prompt and code capture is scheduled for 0.1.0.
+- Jupyter AI chats outside the folders Jupyter serves, and agents other than Jupyter AI's, are not linked to changes. See [Prompts and AI changes](/docs/how-to/prompts-and-ai).
 
-## Known issues in this alpha
+## Known issues
 
 - If a notebook's file is moved outside Jupyter while its tab is open, the moved notebook may show "recording in another tab" until the page is reloaded.
 - Right after a change made outside Jupyter, the history briefly shows the page's older version.

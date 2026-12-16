@@ -11,16 +11,37 @@ A branch lets you continue from any earlier moment without losing what you have 
 2. Select the moment to continue from, in the **Tree** or **Changes** tab.
 3. Click **branch from here**, give the branch a name if you like, and press Enter.
 
+![The branch menu at a past moment, with branch from here](./branch-01-branch-from-here.png)
+
 Blaym creates the branch and switches the open notebook to that moment in place. **branch from here** also works at the latest moment, to start a second line of work from now.
 
-## Go back to another branch
+## View a branch, or switch to it
 
-1. In the history view, choose the branch from the branch list in the toolbar. The view shows that branch without touching your notebook.
+Viewing a branch and being on it are different things.
+
+- **Viewing** a branch: pick it from the branch list in the history view's toolbar. The history view, called the ghostbook, shows that branch as it was. Your notebook is not touched, and you are still on the branch you were on. You can look around, search and compare, and nothing changes.
+- **Being on** a branch: the notebook itself holds that branch's code. This only happens when you click **switch to this branch**.
+
+![The branch list, with a branch highlighted for viewing and switch to this branch in the menu](./branch-03-menu-crop.png)
+
+So choosing a branch in the list is not enough to move to it. To continue working there:
+
+1. In the history view, choose the branch from the branch list in the toolbar.
 2. Click **switch to this branch**.
+
+The full view, with the branch previewed beside the notebook:
+
+![A branch previewed in the history view, with switch to this branch in the menu](./branch-02-two-branches.png)
 
 If the notebook has unsaved changes, Blaym asks first: **Save and switch** saves them on the current branch, then switches. **Cancel** leaves everything as it is.
 
 To rename a branch, click the pencil button next to the branch list.
+
+## Blaym branches are not git branches
+
+A Blaym branch does not create a git branch, and committing the notebook does not carry Blaym branches with it. Branches are stored in Blaym's SQLite history database, next to the notebook's other history, not in your repository.
+
+To list or query them, see [SQLite backend store](/docs/how-to/sqlite-backend-store). For where the files live, see [Storage](/docs/reference/storage).
 
 ## What happens to the kernel
 

@@ -1,0 +1,107 @@
+---
+title: SQLite backend store
+description: Where Blaym keeps a notebook's history, and basic SQL to read it.
+---
+
+Blaym keeps history in SQLite files. You can read them with the `sqlite3` command line tool or any SQLite client. See [Storage](/docs/reference/storage) for the files and tables.
+
+<Callout type="warn" title="Read only">
+  Always open the database read-only. Jupyter may be writing to it, and changing it by hand can corrupt your history. Table and column names may change between versions.
+</Callout>
+
+## Find the data folder
+
+Set it once. The commands below use `$DATA`:
+
+```bash
+DATA="$(jupyter --data-dir)/blaym"
+```
+
+By default this is `~/.local/share/jupyter/blaym` on Linux, `~/Library/Jupyter/blaym` on macOS and `%APPDATA%\jupyter\blaym` on Windows.
+
+## Find a notebook's id
+
+Each notebook has a record in `notebooks/`, named by its id, that holds its path. The path is relative to the folder Jupyter was started in, and a renamed notebook is found by its new path:
+
+```bash
+grep -l '"path": "analysis/model.ipynb"' "$DATA"/notebooks/*_metadata.json
+```
+
+The file name before `_metadata.json` is the notebook's id. The tables call it `exploration_id`.
+
+Without `grep` (for example on Windows), run this from `$DATA` to list every id with its path:
+
+```bash
+python -c "import json,glob; [print(d['notebookId'], d['path']) for d in (json.load(open(f)) for f in glob.glob('notebooks/*_metadata.json'))]"
+```
+
+## Open the database
+
+```bash
+sqlite3 -readonly "$DATA/metadata.sqlite3"
+```
+
+The `sqlite3` command line tool is not part of Python, so you may need to install it. Python can run the same queries. From `$DATA`:
+
+```bash
+python -c "import sqlite3; c=sqlite3.connect('file:metadata.sqlite3?mode=ro', uri=True); print(c.execute('SELECT count(*) FROM events').fetchone())"
+```
+
+## Example queries
+
+Notebooks with history, and the branch each is on:
+
+```sql
+SELECT exploration_id, active_branch_id FROM explorations;
+```
+
+Branches of one notebook, with their current names. A renamed branch has its latest name in `branch_names`; a branch with no name is `main`:
+
+```sql
+SELECT b.branch_id, b.parent_branch_id, b.parent_tick,
+  COALESCE((SELECT n.name FROM branch_names n
+            WHERE n.exploration_id = b.exploration_id AND n.branch_id = b.branch_id
+            ORDER BY n.seq DESC LIMIT 1), NULLIF(b.name, ''), 'main') AS name,
+  b.branch_id = e.active_branch_id AS is_active
+FROM branches b JOIN explorations e USING (exploration_id)
+WHERE b.exploration_id = 'NOTEBOOK_ID' ORDER BY b.seq;
+```
+
+How many changes of each kind a notebook has:
+
+```sql
+SELECT type, COUNT(*) FROM events
+WHERE exploration_id = 'NOTEBOOK_ID' AND type <> 'author_noted'
+GROUP BY type ORDER BY 2 DESC;
+```
+
+The last 20 changes, with their times:
+
+```sql
+SELECT tick, type, branch_id, datetime(wall_time_ms / 1000, 'unixepoch', 'localtime') AS at
+FROM events
+WHERE exploration_id = 'NOTEBOOK_ID'
+  AND type NOT IN ('author_noted', 'recording_gap_started', 'recording_gap_ended', 'notebook_snapshot')
+ORDER BY tick DESC LIMIT 20;
+```
+
+## Search the code
+
+The search index is a separate file:
+
+```bash
+sqlite3 -readonly "$DATA/search.sqlite3"
+```
+
+`code_fts` matches parts of words, ignores case, and needs a term of at least 3 characters. Put the term in double quotes inside the single quotes, so punctuation works. One line per hit:
+
+```sql
+SELECT CAST(tick AS INTEGER) AS tick, branch_id, substr(replace(text, char(10), ' '), 1, 80)
+FROM code_fts
+WHERE exploration_id = 'NOTEBOOK_ID' AND code_fts MATCH '"plot"'
+ORDER BY tick DESC LIMIT 20;
+```
+
+Outputs and chat are in `text_fts`, searched the same way.
+
+Each event's details are in the `body` column as JSON. Their layout is not documented and may change.

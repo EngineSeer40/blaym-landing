@@ -1,0 +1,29 @@
+---
+title: Prompts and AI changes
+description: See which Jupyter AI prompt led to which code, and which changes the AI made.
+---
+
+If you use Jupyter AI, Blaym reads its chat from the chat file and records it, once the chat touches a notebook that is recording. Secrets are hidden before anything is stored.
+
+## The Prompts tab
+
+The **Prompts** tab groups each prompt with the code that followed, in the same panel. Open an event to see its **Chat** (the prompts and replies) and, below it, its **Code**: the edits, adds and runs that came after, with the changes shown line by line.
+
+![The Prompts tab: an AI reply above the Code list of edits and runs it led to](./prompts-01-event.png)
+
+Changes carry a mark: **AI** for changes the AI made, **User** for changes you made.
+
+## The conversation
+
+The **Conversation** bar shows the full chat for the branch you are looking at, one turn after another: your prompts and each reply. Click **go to this prompt** on one of your messages, or step with **previous prompt** and **next prompt**. The read-only view moves to the moment of that prompt, and the Prompts tab opens on its event.
+
+![The Conversation bar with three prompts and the replies that followed](./prompts-02-conversation.png)
+
+## What is not linked
+
+- Changes made by tools outside Jupyter, such as Claude Code, are shown as **changed outside Jupyter**. They are not tied to a prompt.
+- Some changes cannot be told apart: their mark can be **unknown**.
+- Only completed AI actions are linked to a prompt. When prompts queue, which prompt an action belongs to is a best guess.
+- Notebooks that are not recording, and chats outside the folders Jupyter serves, are not recorded.
+
+See [Known limitations](/docs/reference/known-limitations).
