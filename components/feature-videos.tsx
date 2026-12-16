@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 
 const items = {
-  history: { src: "/videos/vid010_history.mp4", title: "History", body: "View the history of a notebook’s code evolution and the outputs generated over time. Filter by date and event type as well as keyword search." },
-  prompts: { src: "/videos/vid010_prompts.mp4", title: "Prompts", body: "Capture AI code generation as it occurs, linked to the prompts that generated it, along with the diffs and output that it produces." },
-  branch: { src: "/videos/vid010_branch.mp4", title: "Branch", body: "Store and switch between branches for testing features or recovering work. Not git branches, but simply branch points in the code stored locally." },
+  history: { src: "/videos/vid010_history.mp4", title: "lineage across sessions", lead: "lineage", body: "View the history of a notebook’s code evolution and the outputs generated over time. Filter by date and event type as well as keyword search." },
+  prompts: { src: "/videos/vid010_prompts.mp4", title: "prompt and code", lead: "prompt", body: "Capture AI code generation as it occurs, linked to the prompts that generated it, along with the diffs and output that it produces." },
+  branch: { src: "/videos/vid010_branch.mp4", title: "branch or restore", lead: "branch", body: "Store and switch between branches for testing features or recovering work. Not git branches, but simply branch points in the code stored locally." },
 } as const;
 
 function AutoVideo({ src, title }: { src: string; title: string }) {
@@ -32,9 +32,9 @@ export function FeatureVideo({ name }: { name: keyof typeof items }) {
   const v = items[name];
   return (
     <section id={name} className="border-t border-dashed">
-      <div className="container flex min-h-[75vh] flex-col items-center justify-center py-8">
-        <div className="mb-8 max-w-3xl text-center">
-          <h3 className="font-heading text-2xl font-bold sm:text-3xl">{v.title}</h3>
+      <div className="container flex flex-col items-center py-24 sm:py-32">
+        <div className="mb-10 max-w-3xl text-center">
+          <h3 className="font-heading text-2xl font-bold sm:text-3xl"><span className="text-primary">{v.lead}</span>{v.title.slice(v.lead.length)}</h3>
           <p className="mt-3 text-muted-foreground">{v.body}</p>
         </div>
         <div className="w-full border bg-card sm:w-4/5">

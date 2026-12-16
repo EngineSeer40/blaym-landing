@@ -220,14 +220,14 @@ const TABS = [
   { id: "prompts", label: "prompts", view: Prompts },
 ] as const;
 
-export function NotebookMock() {
+export function NotebookMock({ version }: { version: string | null }) {
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("tree");
   return (
     <div className="w-full max-w-[420px] border bg-[#1f1f1f] sm:ml-auto" style={{ zoom: 0.9 }}>
       <div className="flex items-center gap-2 border-b px-3 py-2 font-mono text-xs text-muted-foreground">
         <Icon icon="lucide:notebook" className="size-4" />
         blaym_demo.ipynb <span className="font-bold text-primary">main ●</span>
-        <span className="ml-auto">v0.1.0</span>
+        <span className="ml-auto">{version ? `v${version}` : ""}</span>
       </div>
       <div role="tablist" className="flex border-b font-mono text-xs">
         {TABS.map((t) => (

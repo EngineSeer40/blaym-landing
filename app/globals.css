@@ -192,3 +192,22 @@
 @utility slide-in-from-right {
   --tw-enter-translate-x: 100%;
 }
+
+/* Docs: regular sans-serif body text; keep code in mono */
+.docs-font,
+.docs-font .font-heading,
+.docs-font .font-body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.docs-font code,
+.docs-font pre,
+.docs-font kbd,
+.docs-font samp {
+  font-family: var(--font-mono);
+}
+
+/* Keep anchor targets clear of the sticky header */
+html {
+  scroll-padding-top: 5.5rem;
+  scroll-behavior: smooth;
+}

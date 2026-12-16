@@ -1,43 +1,44 @@
 import { Icon } from "@iconify/react";
 
-const pillars = [
-  {
-    id: "01",
-    icon: "lucide:git-branch",
-    title: "Explore without losing focus",
-    sub: "Branch into a sub thread to explore an idea. Return back at any point to continue where you left off.",
-  },
-  {
-    id: "02",
-    icon: "lucide:chart-line",
-    title: "Run output is preserved over time",
-    sub: "Check back on what the code produced 6 minutes ago or 6 months ago.",
-  },
-  {
-    id: "03",
-    icon: "lucide:users",
-    title: "Code evolution from agents and humans",
-    sub: "Every cell edit is captured and shown as a diff. Prompts and AI code are captured with Jupyter AI.",
-  },
+const contrast = [
+  { icon: "mdi:git", name: "Git", body: "records the commits you make", accent: false },
+  { icon: "lucide:history", name: "Blaym", body: "records the work between them", accent: true },
+];
+
+const questions = [
+  "Which prompt changed this cell?",
+  "What did this chart look like before the re-run?",
+  "Can I get back to the version that worked?",
 ];
 
 export function Features1() {
   return (
-    <section id="how-it-works" className="border-t border-dashed py-20 sm:py-24">
+    <section id="how-it-works" className="border-t border-dashed py-24 sm:py-32">
       <div className="container">
-        <div className="mx-auto mb-12 text-center">
-          <h2 className="font-heading text-2xl font-bold sm:whitespace-nowrap sm:text-3xl">What does it do?</h2>
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-heading text-2xl font-bold sm:text-3xl">why blaym</h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            Turn it on and everything is stored. View it, search it, branch off when you need it.
+          </p>
         </div>
-        <div className="grid gap-5 lg:grid-cols-3">
-          {pillars.map((p) => (
-            <article key={p.id} className="flex flex-col rounded-xl border bg-card p-6">
-              <div className="-mx-6 -mt-6 flex items-center justify-between border-b px-4 py-2">
-                <span className="font-mono text-xs text-muted-foreground">In [{p.id}]:</span>
-                <Icon icon={p.icon} className="size-4 text-primary" />
-              </div>
-              <h3 className="mt-5 font-heading text-xl font-semibold">{p.title}</h3>
-              <p className="mt-2 font-medium leading-relaxed text-foreground/90">{p.sub}</p>
-            </article>
+
+        <ul className="mx-auto mt-10 grid max-w-4xl gap-3 font-mono text-sm sm:grid-cols-3">
+          {questions.map((q) => (
+            <li key={q} className="border bg-card px-4 py-3 text-foreground/90">
+              <span className="mr-2 text-primary">?</span>
+              {q}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mx-auto mt-6 grid max-w-4xl gap-4 sm:grid-cols-2">
+          {contrast.map((c) => (
+            <div key={c.name} className={`flex items-center gap-3 border px-5 py-4 ${c.accent ? "border-primary/40 bg-primary/5" : "bg-card"}`}>
+              <Icon icon={c.icon} className={`size-5 shrink-0 ${c.accent ? "text-primary" : "text-muted-foreground"}`} />
+              <p className="text-sm text-muted-foreground">
+                <span className={`font-heading font-semibold ${c.accent ? "text-primary" : "text-foreground"}`}>{c.name}</span> {c.body}
+              </p>
+            </div>
           ))}
         </div>
       </div>

@@ -1,19 +1,18 @@
 import { Icon } from "@iconify/react";
 
 const features = [
-  { icon: "lucide:ghost", title: "Ghost view", body: "Move the time slider and see the whole notebook as it was: code, outputs and chat. It is read-only, with changes against now highlighted." },
-  { icon: "lucide:git-branch", title: "Branch tree", body: "History is a git-like tree. Continue from any moment and the notebook switches in place; the latest state of every branch is kept." },
-  { icon: "lucide:search", title: "Search everything", body: "Find past code, outputs and conversation. “Where did I plot the residuals?”" },
-  { icon: "lucide:shield-check", title: "Secrets hidden", body: "Likely API keys, tokens and connection strings are masked before anything is stored, in code, outputs and chat." },
-  { icon: "lucide:hard-drive", title: "Local by default", body: "History lives in SQLite on your machine. No account, no sync, and nothing to install beyond the package." },
+  { icon: "lucide:circle-dot", title: "Records in background", body: "Edits, runs, errors, sessions and charts are captured as they happen, not at save or commit. With Jupyter AI, code edits are linked to the prompt chain that made them." },
+  { icon: "lucide:ghost", title: "Ghost view", body: "Preview notebook states, from any moment in history or from across feature branches. Look around without your open notebook changing, and only switch when you are sure." },
+  { icon: "lucide:search", title: "Three ways to navigate", body: "Move through history in an event tree, through diff changes, or by AI prompt and code evolution. All code and outputs are searchable through time." },
+  { icon: "lucide:hard-drive", title: "Local by default", body: "History lives in SQLite on your machine. Secrets redacted. No account, no sync, and nothing to install beyond the package." },
 ];
 
 export function Capabilities() {
   return (
-    <section id="features" className="border-t border-dashed py-20 sm:py-24">
+    <section id="features" className="border-t border-dashed py-24 sm:py-32">
       <div className="container">
-        <h2 className="mx-auto mt-3 max-w-3xl text-center font-heading text-2xl font-bold text-balance sm:text-3xl">Features</h2>
-        <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="mx-auto max-w-3xl text-center font-heading text-2xl font-bold text-balance sm:text-3xl">features</h2>
+        <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((f) => (
             <div key={f.title}>
               <Icon icon={f.icon} className="size-5 text-primary" />
