@@ -223,7 +223,7 @@ const TABS = [
 export function NotebookMock({ version }: { version: string | null }) {
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("tree");
   return (
-    <div className="w-full max-w-[420px] border bg-[#1f1f1f] sm:ml-auto" style={{ zoom: 0.9 }}>
+    <div className="w-full max-w-[420px] border-[3px] bg-[#1f1f1f] shadow-[0_24px_60px_-8px_rgba(0,0,0,0.45),0_0_40px_rgba(0,0,0,0.3)] sm:ml-auto" style={{ zoom: 0.9 }}>
       <div className="flex items-center gap-2 border-b px-3 py-2 font-mono text-xs text-muted-foreground">
         <Icon icon="lucide:notebook" className="size-4" />
         blaym_demo.ipynb <span className="font-bold text-primary">main ●</span>

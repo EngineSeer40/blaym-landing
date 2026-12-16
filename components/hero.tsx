@@ -8,7 +8,7 @@ export async function Hero() {
   return (
     <section className="relative overflow-hidden py-16 sm:py-24">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background" />
-      <div className="container grid items-center gap-12 lg:grid-cols-[1fr_1fr]">
+      <div className="container grid items-center gap-12 lg:max-w-5xl lg:grid-cols-[1fr_1fr]">
         <div className="flex flex-col items-start gap-6">
           <p className="font-mono text-[0.9rem] text-muted-foreground">Apache 2.0 · Jupyter · VS Code soon</p>
           <h1 className="font-heading text-3xl font-medium leading-snug text-balance sm:text-4xl sm:leading-snug">
